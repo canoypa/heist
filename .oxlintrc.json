@@ -1,0 +1,40 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "promise",
+    "vitest"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "options": {
+    "typeAware": true
+  },
+  "ignorePatterns": ["**/dist/**", "plugin/main.js"],
+  "rules": {
+    "typescript/no-explicit-any": "warn",
+    "typescript/prefer-optional-chain": "warn",
+
+    // Google・認可サーバーの JSON の応答に型を付ける手段が、今は as しかない。中身は使う前に確かめる
+    "typescript/no-unsafe-type-assertion": "off",
+    // Obsidian の Notice は、作ると表示される
+    "eslint/no-new": "off"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts"],
+      "rules": {
+        "vitest/expect-expect": "error",
+        "vitest/no-conditional-expect": "error",
+        "vitest/no-focused-tests": "error",
+        "vitest/no-disabled-tests": "error"
+      }
+    }
+  ]
+}
