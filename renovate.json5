@@ -1,0 +1,61 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommitTypeAll(chore)",
+    "security:minimumReleaseAgeNpm",
+    ":maintainLockFilesWeekly",
+    ":configMigration"
+  ],
+  "enabledManagers": ["mise", "github-actions", "npm", "custom.regex"],
+  "labels": ["dependencies"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "github-actions マネージャが見ない gh-actions-lock 拡張のバージョンを追跡する",
+      "managerFilePatterns": [".github/workflows/ci.yml"],
+      "matchStrings": ["GH_ACTIONS_LOCK_VERSION:\\s*(?<currentValue>v\\S+)"],
+      "depNameTemplate": "github/gh-actions-lock",
+      "datasourceTemplate": "github-releases"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "パッチ更新の自動マージ",
+      "matchManagers": ["npm", "github-actions"],
+      "matchUpdateTypes": ["patch", "digest"],
+      "minimumReleaseAge": "3 days",
+      "automerge": true
+    },
+    {
+      "description": "lockfile を共有する minor 更新をまとめる",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor"],
+      "groupName": "minor dependencies"
+    },
+    {
+      "description": "mise.toml と package.json が定義する pnpm をまとめる",
+      "matchManagers": ["mise", "npm"],
+      "matchDepNames": ["pnpm"],
+      "groupName": "pnpm"
+    },
+    {
+      "description": "mise.toml の node と @types/node のメジャー更新をまとめる",
+      "matchManagers": ["mise", "npm"],
+      "matchDepNames": ["node", "@types/node"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "node major"
+    },
+    {
+      "description": "oxlint・oxfmt・oxlint-tsgolint の更新をまとめる",
+      "matchManagers": ["npm"],
+      "matchDepNames": ["oxlint", "oxfmt", "oxlint-tsgolint"],
+      "groupName": "oxc"
+    },
+    {
+      "description": "npm の依存の範囲指定を最新に追従させる",
+      "matchManagers": ["npm"],
+      "rangeStrategy": "bump"
+    }
+  ]
+}
