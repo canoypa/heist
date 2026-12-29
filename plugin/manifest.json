@@ -1,0 +1,9 @@
+{
+  "id": "heist",
+  "name": "Heist",
+  "version": "0.1.0",
+  "minAppVersion": "1.6.0",
+  "description": "Sync this vault through your own Cloudflare Worker, signing in with OAuth.",
+  "author": "Cano",
+  "isDesktopOnly": false
+}
