@@ -1,0 +1,6 @@
+{
+  // テストでだけ使う、Google のトークン窓口の代わり。
+  "name": "fake-google",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+}

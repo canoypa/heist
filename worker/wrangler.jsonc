@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "heist",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // global_fetch_strictly_public: Claude のコネクタは Client ID Metadata Document で名乗り、
+  // 認可サーバーはその URL を取りに行く。ライブラリの説明どおり、公開の宛先だけに絞る。
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // トークンは発行者の URL に結び付くので、Worker もその 1 つの URL だけで受ける。
+  "routes": [{ "pattern": "obsidian.sasazono.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    // 発行者で、同期 API（/sync）と MCP（/mcp）の URL の起点。routes の独自ドメインと同じにする。
+    "ORIGIN": "https://obsidian.sasazono.com",
+  },
+  "kv_namespaces": [
+    { "binding": "OAUTH_KV", "id": "00000000000000000000000000000000" },
+  ],
+  "r2_buckets": [{ "binding": "VAULT", "bucket_name": "o5r9ojvb8p7jst56" }],
+  "env": {
+    "test": {
+      "vars": { "ORIGIN": "http://localhost:8787" },
+      "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "test" }],
+      "r2_buckets": [{ "binding": "VAULT", "bucket_name": "test" }],
+      // 偽の Google のトークン窓口。本番には置かない。
+      "services": [{ "binding": "GOOGLE_TOKEN", "service": "fake-google" }],
+    },
+  },
+}
