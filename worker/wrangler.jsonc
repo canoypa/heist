@@ -15,7 +15,7 @@
     "ORIGIN": "https://obsidian.sasazono.com",
   },
   "kv_namespaces": [
-    { "binding": "OAUTH_KV", "id": "00000000000000000000000000000000" },
+    { "binding": "OAUTH_KV", "id": "8573f6ef4f16482dac30cb7b67f7b016" },
   ],
   "r2_buckets": [{ "binding": "VAULT", "bucket_name": "o5r9ojvb8p7jst56" }],
   "env": {
